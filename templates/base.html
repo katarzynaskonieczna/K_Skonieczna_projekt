@@ -1,0 +1,311 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ankieta VAT{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/vat_survey.css' %}">
+    {% if page_type == 'success' %}
+    <style>
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+    {% endif %}
+</head>
+<body>
+    {% block content %}
+    <div class="container-custom">
+        
+        <!-- STRONA FORMULARZA -->
+        {% if page_type == 'form' %}
+        
+            <!-- NAGŁÓWEK STRONY -->
+            <div class="page-header">
+                <h1>Ankieta VAT - Informacje o projekcie w zakresie podatku VAT</h1>
+            </div>
+            
+            <!-- KOMUNIKATY -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="POST" action="{% url 'index' %}">
+                {% csrf_token %}
+                          
+                <!-- SEKCJA A: INFORMACJE O PROJEKCIE -->
+                <div class="section">
+                    <h2>A. Informacje o projekcie</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>LP.</th>
+                                    <th>DANE</th>
+                                    <th>WARTOŚĆ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td><strong>TYTUŁ PROJEKTU</strong></td>
+                                    <td>{{ form.tytul_projektu }}</td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td><strong>NAZWA PROGRAMU</strong></td>
+                                    <td>{{ form.nazwa_programu }}</td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td><strong>NAZWA INSTYTUCJI FINANSUJĄCEJ</strong></td>
+                                    <td>{{ form.nazwa_instytucji }}</td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td><strong>ŹRÓDŁA FINANSOWANIA<br>(szczegółowy opis)</strong></td>
+                                    <td>{{ form.zrodla_finansowania }}</td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td><strong>JEDNOSTKA REALIZUJĄCA PROJEKT</strong></td>
+                                    <td>{{ form.jednostka_realizujaca }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- SEKCJA B: KIEROWNIK PROJEKTU -->
+                <div class="section">
+                    <h2>B. Kierownik Projektu</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>POLE</th>
+                                    <th>WARTOŚĆ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Tytuł, imię i nazwisko:</strong></td>
+                                    <td>{{ form.kierownik_tytul_imie_nazwisko }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Telefon:</strong></td>
+                                    <td>{{ form.kierownik_tel }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>E-mail:</strong></td>
+                                    <td>{{ form.kierownik_email }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- SEKCJA C: OSOBA DO KONTAKTU -->
+                <div class="section">
+                    <h2>C. Osoba do Kontaktu</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>POLE</th>
+                                    <th>WARTOŚĆ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Tytuł, imię i nazwisko:</strong></td>
+                                    <td>{{ form.kontakt_tytul_imie_nazwisko }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Telefon:</strong></td>
+                                    <td>{{ form.kontakt_tel }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>E-mail:</strong></td>
+                                    <td>{{ form.kontakt_email }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Rola w projekcie:</strong></td>
+                                    <td>{{ form.kontakt_rola }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- SEKCJA D: PYTANIA VAT - NAGŁÓWEK -->
+                <div class="section">
+                    <h2>D. Pytania dotyczące ustalenia prawa do odliczenia podatku VAT w projekcie</h2>
+                    <p style="font-size: 11px; color: #667; font-style: italic;">
+                        WYPEŁNIĆ W OPARCIU O PROJEKT WNIOSKU O DOFINANSOWANIE (możliwy wybór wielokrotny)
+                    </p>
+                </div>
+                
+                <!-- PYTANIE I -->
+                <div class="section">
+                    <h3>I. Czy zgodnie z wytycznymi dot. kwalifikowalności kosztów w programie, podatek VAT może stanowić koszt kwalifikowalny w projekcie?</h3>
+                    <div class="form-group">
+                        {{ form.q1 }}
+                    </div>
+                </div>
+                
+                <!-- PYTANIE II -->
+                <div class="section">
+                    <h3>II. Czy istnieją zewnętrzne uwarunkowania / szczególne wymogi jednostki finansującej dotyczące kwalifikowalności VAT:</h3>
+                    
+                    <div style="margin-left: 20px;">
+                        <h4 style="font-size: 12px; margin: 15px 0 8px 0;">1. Warunek istnienia potencjału komercyjnego w projekcie</h4>
+                        <div class="form-group">{{ form.q2_1 }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 15px 0 8px 0;">2. Zakaz gospodarczego wykorzystania majątku trwałego</h4>
+                        <div class="form-group">{{ form.q2_2 }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 15px 0 8px 0;">3. Zakaz wykorzystania majątku do celów dydaktycznych</h4>
+                        <div class="form-group">{{ form.q2_3 }}</div>
+                    </div>
+                </div>
+                
+                <!-- PYTANIE III -->
+                <div class="section">
+                    <h3>III. Czy projekt będzie realizowany w ramach konsorcjum/ innej umowy?</h3>
+                    <div class="form-group">{{ form.q3 }}</div>
+                </div>
+                
+                <!-- PYTANIE IV -->
+                <div class="section">
+                    <h3>IV. Jaki jest charakter projektu:</h3>
+                    
+                    <div style="margin-left: 20px;">
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">1. Badawczy</h4>
+                        <div class="form-group">{{ form.q4_badawczy }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">2. Dydaktyczny</h4>
+                        <div class="form-group">{{ form.q4_dydaktyczny }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">3. Komercyjny</h4>
+                        <div class="form-group">{{ form.q4_komercyjny }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">4. Inwestycyjny</h4>
+                        <div class="form-group">{{ form.q4_inwestycyjny }}</div>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <label for="q4_uwagi"><strong>UWAGI / USZCZEGÓŁOWIENIE (Opcjonalnie)</strong></label>
+                        {{ form.q4_uwagi }}
+                    </div>
+                </div>
+                
+                <!-- PYTANIE V -->
+                <div class="section">
+                    <h3>V. Czy następuje przeniesienie praw własności do rezultatów/wyników projektu?</h3>
+                    <div class="form-group">{{ form.q5 }}</div>
+                </div>
+                
+                <!-- PYTANIE VI -->
+                <div class="section">
+                    <h3>VI. Czy w ramach projektu jest planowane:</h3>
+                    
+                    <div style="margin-left: 20px;">
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">1. Przeprowadzenie badań podstawowych</h4>
+                        <div class="form-group">{{ form.q6_1 }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">2. Zastosowanie do prowadzenia studiów</h4>
+                        <div style="margin-left: 15px;">
+                            <div style="font-size: 12px; margin: 8px 0;">- Nieodpłatnych</div>
+                            <div class="form-group">{{ form.q6_2a }}</div>
+                            <div style="font-size: 12px; margin: 12px 0 8px 0;">- Odpłatnych</div>
+                            <div class="form-group">{{ form.q6_2b }}</div>
+                        </div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">3. Zastosowanie majątku (tylko projekty inwestycyjne)</h4>
+                        <div style="margin-left: 15px;">
+                            <div style="font-size: 12px; margin: 8px 0;">- Studiów nieodpłatnych</div>
+                            <div class="form-group">{{ form.q6_3a }}</div>
+                            <div style="font-size: 12px; margin: 12px 0 8px 0;">- Studiów odpłatnych</div>
+                            <div class="form-group">{{ form.q6_3b }}</div>
+                            <div style="font-size: 12px; margin: 12px 0 8px 0;">- Badań naukowych</div>
+                            <div class="form-group">{{ form.q6_3c }}</div>
+                            <div style="font-size: 12px; margin: 12px 0 8px 0;">- Działalności komercyjnej</div>
+                            <div class="form-group">{{ form.q6_3d }}</div>
+                        </div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">4. Publikowanie rezultatów w Open Access</h4>
+                        <div class="form-group">{{ form.q6_4 }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">5. Udostępnienie w ramach konferencji UMK</h4>
+                        <div class="form-group">{{ form.q6_5 }}</div>
+                        
+                        <h4 style="font-size: 12px; margin: 12px 0 8px 0;">6. Zastosowanie do usług zwolnionych z VAT</h4>
+                        <div class="form-group">{{ form.q6_6 }}</div>
+                    </div>
+                </div>
+                
+                <!-- SEKCJA E: INFORMACJE DODATKOWE -->
+                <div class="section">
+                    <h2>E. Informacje Dodatkowe</h2>
+                    
+                    <div class="form-group">
+                        <label for="projekt_komercyjny"><strong>Projekt ma potencjał komercyjny:</strong></label>
+                        {{ form.projekt_komercyjny }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="opis_potencjalu_komercyjnego"><strong>Opis potencjału komercyjnego projektu - jeżeli dotyczy:</strong></label>
+                        {{ form.opis_potencjalu_komercyjnego }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prawo_odliczenia_vat"><strong>Prawo do odliczenia podatku VAT w projekcie:</strong></label>
+                        {{ form.prawo_odliczenia_vat }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="zalaczniki"><strong>Załączniki (jeżeli dotyczy):</strong></label>
+                        {{ form.zalaczniki }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="uwagi_koncowe"><strong>Końcowe uwagi i notatki:</strong></label>
+                        {{ form.uwagi_koncowe }}
+                    </div>
+                </div>
+                
+                <!-- FOOTER -->
+                <div class="form-footer">
+                    <p>
+                        <strong>Zobowiązuję się poinformować pisemnie Kwesturę o wszelkich zmianach informacji zawartych w powyższym oświadczeniu.</strong>
+                    </p>
+                    
+                    <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-pdf" style="flex: 1; min-width: 200px;">
+                            Pobierz PDF
+                        </button>
+                    </div>
+                    
+                    <p style="margin-top: 20px; font-size: 11px; color: #999;">
+                        Data generowania: <strong id="current-date"></strong>
+                    </p>
+                </div>
+            </form>
+        
+        {% endif %}
+    </div>
+    {% endblock %}
+</body>
+</html>
